@@ -45,6 +45,17 @@ It is a modular, event-driven engine that lets you:
 
 ---
 
+## Editions
+
+Stream Connector comes in **two editions**, built from the same engine:
+
+- **Stream Connector** - the full toolkit: TikTok Live, Streamer.bot, VRChat OSC, PiShock, Intiface / Bluetooth, OwO, the external API, and the chain system.
+- **VixForge Haptics Nexus** - a haptics-only edition for VRChat. It keeps VRChat OSC + OSCQuery, SPS / OGB live-touch, Intiface / Buttplug, PiShock, OwO, and the full chain system, but **leaves out the livestreaming sources** (no TikTok, TikFinity, or Streamer.bot). For people who only want VRChat touch driving real devices - a lighter, focused interface with its own dark-alloy theme.
+
+Both editions share the same chains, device support, and SPS engine; the Haptics Nexus simply hides the streaming layer.
+
+---
+
 ## Core Philosophy
 
 - No forced workflows  
