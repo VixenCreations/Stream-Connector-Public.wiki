@@ -1,27 +1,38 @@
-## License Rules
-- No redistribution
-- No resale
-- No sublicensing
-- No sharing of license keys
+## Two Editions, Two Models
 
-Violations result in:
-- Immediate license revocation
-- Banned and Blacklisted from the Discord and VRC Group
+**Stream Connector** (the full edition) is free, local, and yours to control: no keys, no tiers, no activations. It operates under a permissive, MIT-style model - free to use, modify, redistribute, and use in personal or commercial projects.
+
+**VixForge Haptics Nexus** (the paid edition) is a paid product with a single-user license. It requires a one-time activation with your purchase email + license key, after which it runs locally like everything else.
+
+---
+
+## Paid Edition (Haptics Nexus) License Rules
+- Single-user license - activate once with your purchase email + license key
+- Credentials stored encrypted and locally (machine-bound)
+- Keeps working offline within a grace window between online re-checks
+- No refunds (digital product) - full terms are provided with your purchase
+- No resale, sublicensing, or sharing of license keys
+
+A purchase that is refunded, charged back, or disputed will fail its license re-check and the paid edition will stop operating. That is license enforcement, not telemetry or a remote kill switch.
+
 ---
 
 ## Security Design
 - Local execution only
 - No cloud dependency
-- Secure WebSocket handling, More on that [HERE](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Security-&-Network-Architecture)
-- Verified binaries
+- No telemetry
+- Secure WebSocket handling - more in [Security & Network Architecture](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Security-&-Network-Architecture)
 - VirusTotal validated
-- Windows Defender Validated [EVERY BUILD](https://github.com/VixenCreations/Stream-Connector-Public/tree/main/Windows%20Defender%20Latest)
+- Windows Defender validated [every build](https://github.com/VixenCreations/Stream-Connector-Public/tree/main/Windows%20Defender%20Latest)
+
+The free Stream Connector edition never phones home. The paid Haptics Nexus edition makes exactly one kind of outbound call: it contacts the Gumroad license API to verify your key at activation and periodically afterward, sending only your license key and purchase email. No analytics, no usage tracking.
+
 ---
 
-## Enforcement
-The developer reserves the right to:
-- Revoke access
-- Disable linked licenses
-- Deny future purchases
+## Your Data
+- No data collection
+- No analytics
+- No accounts or cloud login
+- No remote kill switches on your data or your machine
 
-These measures protect legitimate users.
+You own your install. You own your data. You own the consequences.
