@@ -1,0 +1,5 @@
+
+# Claude Code project-local rules (never commit)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
