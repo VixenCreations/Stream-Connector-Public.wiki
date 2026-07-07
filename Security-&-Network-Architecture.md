@@ -1,257 +1,113 @@
-# 🔐 Security & Network Architecture
-
-Stream Connector is designed to operate **entirely locally** with **no external inbound access**.  
-All networking is explicit, scoped, and bound to `127.0.0.1` unless otherwise stated.  
-
-This page documents **every exposed port**, **what it does**, **what data path it uses**, and **why it exists**.  
-
-### **Later Revision 6.3.0.0 Changes this to include `Stream Connector\saved\config\routing` where all network json will live for user configuration.**
----
-
-## 🧭 Network Overview
-
-| Component | Protocol | Address | Port | Purpose | External Access |
-|----------|----------|--------|------|---------|-----------------|
-| OSC Input | UDP | 127.0.0.1 | 9001 | Receives OSC messages from VRChat | ❌ Local only |
-| OSC Output | UDP | 127.0.0.1 | 9000 | Sends OSC commands to VRChat | ❌ Local only |
-| OSC Advertise | UDP | 127.0.0.1 | 9011 | VRChat OSC discovery | ❌ Local only |
-| OSCQuery | HTTP | 127.0.0.1 | 8085 | Avatar parameter discovery | ❌ Local only |
-| Streamer.bot WS | WebSocket | 127.0.0.1 | 8080 | Streamer.bot integration | ❌ Local only |
-| Internal API | HTTP | 127.0.0.1 | 8832 | Local control API | ❌ Local only |
-| External API | HTTP | 127.0.0.1 | 8840 | Controlled external triggers | ❌ Local only |
-| Intiface Central | WebSocket | 127.0.0.1 | 12345 | Local haptic device control | ❌ Local only |
-| PiShock Broker | WSS | broker.pishock.com | 443 | Real-time device control channel | ✅ Outbound only |
-| PiShock REST APIs | HTTPS | auth.pishock.com / ps.pishock.com | 443 | Auth + device discovery + share retrieval | ✅ Outbound only |
+This page documents every part of Stream Connector's network surface. If the application uses a
+port or makes an outbound connection, it is listed here. Features you do not use stay inactive.
 
 ---
 
-## 🔒 Port & Service Breakdown
+## Configuration source of truth
 
-### 🎮 OSC (VRChat Integration)
+Networking settings are local, user-owned, and editable. There is no cloud dashboard and no remote
+configuration.
 
-| Setting | Value | Description |
-|------|------|------|
-| OSC Input | `127.0.0.1:9001` | Receives avatar parameter changes |
-| OSC Output | `127.0.0.1:9000` | Sends OSC commands to VRChat |
-| OSC Advertise | `127.0.0.1:9011` | Used for OSC discovery |
-| OSCQuery | `127.0.0.1:8085` | Exposes avatar parameter metadata |
+```
+saved/config/routing/
+  └── endpoints.json        (ports, hosts, and related network settings)
+```
 
-✔ Localhost only  
-✔ No external exposure  
-✔ Standard VRChat OSC ports  
+If you change ports, change them here; otherwise the defaults apply. Services bind to `127.0.0.1`
+unless explicitly configured otherwise.
 
 ---
 
-### 🤖 Streamer.bot Integration
+## In-app documentation server
 
-| Setting | Value |
-|------|------|
-| Protocol | WebSocket |
-| Address | `ws://127.0.0.1:8080/` |
-| Direction | Local-only |
-| Purpose | Event triggers, automation, control |
+The application includes a local documentation viewer, not a hosted website.
 
-**Security Notes**
-- No remote access
-- Strict message validation
-- Automatic reconnect with backoff
-- No unauthenticated inbound connections
+- Served on `127.0.0.1` only
+- Used by the in-app documentation UI
+- No external exposure and no telemetry
+
+A firewall prompt may appear for it, but the binding remains local.
 
 ---
 
-### 🌐 Internal API (Stream Connector Core)
+## OwO vest (local hardware, Bluetooth)
 
-| Setting | Value |
-|------|------|
-| Host | 127.0.0.1 |
-| Port | 8832 |
-| Protocol | HTTP |
-| Scope | Internal logic execution |
+The OwO vest control path is hardware communication, not internet traffic.
 
-Used for:
-- Action execution
-- Module coordination
-- UI-triggered operations
+- Pairs to the vest through the operating system's Bluetooth stack
+- Sends commands through BLE characteristics
+- Uses deterministic dispatch (busy locks and rate limiting)
+- Never opens internet-facing listeners
 
-✔ Local-only  
-✔ No external exposure  
-✔ Protected by application logic  
+### Visualizer path (optional)
+
+If you enable a visualizer layer, it remains local and configurable. Depending on the visualizer
+tool it may use UDP or HTTP, but the binding stays on `127.0.0.1`.
 
 ---
 
-### 🔌 External API (Controlled Access)
+## TikTok gift images (outbound pull and cache)
 
-| Setting | Value |
-|------|------|
-| Host | 127.0.0.1 |
-| Port | 8840 |
-| Protocol | HTTP |
-| Purpose | External automation & integrations |
+When a gift icon is unknown or not yet cached, the application can fetch it from TikTok's CDN.
 
-Used for:
-- Companion tools
-- Automation bridges
-- Developer integrations
+- Outbound only, over HTTPS on port `443`
+- A standard HTTPS GET request
+- Cached locally after retrieval to avoid repeat fetches
 
-**Security Controls**
-- Localhost-only binding
-- No remote access
+To avoid network fetches entirely, you can supply your own asset pack and force local mapping.
+
+---
+
+## Internal API (127.0.0.1:8832)
+
+This is the application's internal control surface, used by the app to communicate with itself.
+
+- Chain execution
+- UI actions
+- Internal orchestration
+
+It is not publicly exposed and is not remotely routable.
+
+---
+
+## External API (127.0.0.1:8840)
+
+This is the surface for developer tooling and controlled triggers, on the same machine.
+
+- Local-only binding
 - Strict payload validation
-- No arbitrary code execution
+- No remote access by default
+
+Exposing it beyond localhost is not part of the default configuration. See the
+[External API guide](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Stream-Connector-Dev-Guide-External-API) for usage details.
 
 ---
 
-### 🧠 Intiface Integration
+## PiShock networking (outbound only)
 
-| Component | Value |
-|------|------|
-| Service | Intiface Central |
-| Protocol | WebSocket |
-| Address | `127.0.0.1:12345` |
-| Scope | Local device control |
-| External Access | ❌ None |
+PiShock is a brokered platform, so it requires internet access:
 
-**Security Notes**
-- Local-only connection
-- Requires user-approved device pairing (within Intiface)
-- No cloud relay
-- No background listeners opened by Stream Connector
-
----
-
-## ⚡ PiShock Integration
-
-PiShock uses **two network paths**:
-1) **Outbound HTTPS** for authentication + device discovery  
-2) **Outbound WSS** for real-time control (broker)
-
----
-
-### 1) PiShock Broker (Real-Time Control)
-
-| Component | Details |
-|------|------|
-| Protocol | Secure WebSocket (WSS) |
-| Endpoint | `wss://broker.pishock.com/v2` |
-| Direction | Outbound only |
-| Auth | API key + username |
-| Safety | Busy-gated, rate-limited |
-
-**Protections Implemented**
-- Thread-safe dispatch
-- Busy-lock enforcement
-- No overlapping commands
-- Automatic reconnect with exponential backoff
-- UI escalation + cooldown suppression
-- Emergency stop support
-- Device-level safety validation
-
----
-
-### 2) PiShock REST Endpoints (Auth + Device Discovery)
-
-These endpoints are used to validate credentials, fetch owned devices, and fetch shared devices.
-
-| Endpoint | Protocol | Purpose | Data Scope | Direction |
-|---------|----------|---------|------------|----------|
-| `https://auth.pishock.com/Auth/GetUserIfAPIKeyValid` | HTTPS | Validates API key + username; returns UserId when valid | Auth validation + UserId | Outbound only |
-| `https://ps.pishock.com/PiShock/GetUserDevices` | HTTPS | Retrieves owned hubs + shockers for the account | Owned devices list | Outbound only |
-| `https://ps.pishock.com/PiShock/GetShareCodesByOwner` | HTTPS | Retrieves share codes owned by the user | Share codes list | Outbound only |
-| `https://ps.pishock.com/PiShock/GetShockersByShareIds` | HTTPS | Retrieves shared shockers by share IDs | Shared device list | Outbound only |
-
-**Security Notes**
-- Outbound HTTPS only (port 443)
+- Outbound secure WebSocket (WSS) to the broker for real-time commands
+- Outbound HTTPS for account and device discovery
 - No inbound ports opened on your machine
-- Used for discovery/configuration, not inbound control
-- Requests are initiated only by Stream Connector while connecting/refreshing devices
 
 ---
 
-## 🌐 External Links (User-Initiated Only)
+## Safety and failure behavior
 
-These links are **not APIs** and **do not transmit data** automatically.  
-They are opened **only when the user clicks a button/link**.
-
-| Resource | Purpose | URL |
-|--------|---------|-----|
-| Vixen Links | Creator hub | https://VixenCreations.carrd.co/ |
-| TikFinity | TikTok integration platform | https://tikfinity.zerody.one/ |
-| PiShock | Device platform | https://www.pishock.com/#/ |
-| Ko-fi | Creator support | https://ko-fi.com/VixenCreations |
-| Support Discord | Support / community | https://discord.gg/AzjwzMJU6K |
+- Global execution locks
+- Busy-state enforcement
+- Rate limiting and cooldowns
+- Hard stop paths
+- Reconnect with backoff rather than tight retry loops
+- Fail-closed behavior: if state cannot be validated, execution stops
 
 ---
 
-## 💖 Support / Help Buttons (Browser-Only)
+## Summary
 
-| Button | Behavior | Method | Data Sent |
-|--------|----------|--------|----------|
-| Support Me | Opens Ko-fi | System browser | None |
-| Contact Support | Opens Discord invite | System browser | None |
+Stream Connector is local-first and explicit by design:
 
-**Security Notes**
-- No background requests
-- No telemetry
-- Opens the system default browser only
-- No application secrets are transmitted by clicking these links
-
----
-
-## 🛡️ Security Guarantees
-
-✔ No inbound internet-facing ports  
-✔ No cloud execution  
-✔ No remote command access  
-✔ No telemetry / analytics by default  
-✔ Local-only APIs  
-✔ Explicit user consent for device integrations  
-✔ Rate-limited command execution  
-✔ Crash-safe reconnect logic  
-✔ Emergency stop support  
-
----
-
-## 🚨 Safety Features
-
-- Global execution locks / busy gates
-- Device-level cooldown handling
-- Emergency Stop (E-STOP)
-- Automatic disconnect + recovery
-- UI-based error escalation
-- Popup cooldown suppression (anti-spam)
-- No hidden services
-- No background internet listeners
-
----
-
-## 🔍 Transparency Commitment
-
-Stream Connector:
-
-- ❌ Does not open firewall ports for inbound access  
-- ❌ Does not expose your machine to the internet  
-- ❌ Does not allow remote control endpoints  
-- ❌ Does not transmit personal user data as telemetry  
-
-All communication is:
-- Local (127.0.0.1) where possible  
-- Explicit and initiated by the app  
-- User-controlled and auditable  
-
----
-
-## ✅ Summary
-
-Stream Connector’s security model is:
-
-✔ Local-first  
-✔ Secure-by-default  
-✔ Explicitly scoped  
-✔ Transparent  
-✔ Safe for live streaming environments  
-
-You control what runs.  
-You control what connects.  
-Nothing happens without your consent.
-
----
+- No inbound internet exposure
+- An auditable, documented network surface
+- No hidden listeners or background connections

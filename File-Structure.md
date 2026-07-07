@@ -1,123 +1,104 @@
-# 📁 Stream Connector - File Structure Overview
-
-This document outlines the directory layout used by **Stream Connector**, including where configuration, user data, and runtime assets are stored.
+This page describes how Stream Connector is laid out on disk. Every persistent file lives under a
+single `saved/` folder, which makes the application easy to back up and reset.
 
 ---
 
-## 📦 Root Directory
+## Root
 
 ```
 Stream Connector/
-│
 ├── Stream Connector.exe
-├── saved/
-└──── giftMapping.json
+├── giftMapping.json
+└── saved/
 ```
+
+All important state lives in `saved/`. Removing that folder resets the application to a clean state.
 
 ---
 
-## 🗂️ `saved/` - Persistent Application Data
-
-All user-generated and runtime data lives here.  
-This directory is safe to back up and migrate between installs.
+## saved/
 
 ```
 saved/
 ├── changelogs/
 ├── config/
 ├── controls/
+├── logs/
 └── userdata/
 ```
 
 ---
 
-## 📝 `saved/changelogs/` - Release Tracking
-
-Used by the UI to display update history.
+## saved/changelogs/
 
 ```
 saved/changelogs/
-└── version.json     # Parsed at runtime for release notes display
+└── version.json
 ```
+
+Used by the in-app UI to display release history.
 
 ---
 
-## ⚙️ `saved/config/` - Application Configuration
-
-Core configuration and runtime behavior settings.
+## saved/config/
 
 ```
 saved/config/
+├── dev.json            (debug toggle: selects logs_debug.db vs logs_prod.db)
+├── user.json
 ├── devices/
-│   └── *.json       # Registered PiShock devices
-│
+│   ├── devices.json
+│   └── intiface_devices.json
 ├── filters/
-│   └── filters.db              # Noisy + nuclear OSC filters (Manage Filters UI)
-│
-├── routing/                     # (v6.3+)
-│   └── osc_config.json          # OSC / VRChat network config
-│                                # Uses OSCQuery when available
+│   └── filters.db      (noisy + nuclear OSC filters; edit via Manage Filters)
+├── owo/
+└── routing/
+    └── endpoints.json
 ```
+
+Routing endpoints (OSC, Intiface, TikFinity, webhook, and Streamer.bot) are editable in
+`routing/endpoints.json`.
 
 ---
 
-## 🔐 `saved/userdata/` - License & Identity
-
-Contains license and entitlement data.
-
-```
-saved/userdata/
-└── license.json          # Encrypted with 4 way handshake
-```
-
-**Notes:**
-- Generated automatically on first launch
-- Stores both:
-  - DRM validation data
-  - Supporter / tier entitlement info
-- Required for app startup
-
----
-
-## 🎛️ `saved/controls/` - Control & Logic System
-
-This is the heart of Stream Connector’s automation engine.
+## saved/controls/
 
 ```
 saved/controls/
 ├── chains/
-│   ├── *.json            # Active chain definitions
-│   └── backup/           # Auto-generated backups
-│
+│   ├── *.json
+│   └── backup/
 ├── export/
-│   └── *.json            # Portable chains for sharing/importing
-│
 ├── owo/
-│   └── *.owo             # OwO Sensations Creator files
-│
 └── backup/
-    └── *.json            # Global control backups
+```
+
+Each chain is stored as its own JSON file, with automatic backups.
+
+---
+
+## saved/logs/ (SQLite)
+
+Logging uses a pair of SQLite databases with one table per module, rather than loose `.log` text
+files. `dev.json` decides which database is used.
+
+```
+saved/logs/
+├── logs_debug.db   (debug runs; appended)
+└── logs_prod.db    (normal runs; truncated each launch)
 ```
 
 ---
 
-## 🧩 Root Files
+## saved/userdata/
 
-```
-giftMapping.json
-```
-
-- Required for:
-  - Chain preview rendering
-  - Gift → action resolution
-  - UI icon and value mapping
-- Must exist for the editor to function correctly
+Holds a small local state file that is generated on first run and recreated automatically if it is
+missing. It contains no account or remote credentials.
 
 ---
 
-## 📌 Additional Notes
+## Notes
 
-- All persistent data lives under `saved/`
-- Deleting `saved/` resets the application (except the executable)
-- `license.json` is regenerated if missing
-- Structure is forward-compatible with upcoming modular expansions
+- Everything persistent lives under `saved/`
+- Logs are separated cleanly by subsystem
+- If something fails, the logs record the cause

@@ -1,74 +1,82 @@
+> **Project status:** Stream Connector is in active re-development and is not currently
+> distributed as a public product. There is no public download or storefront listing at this time.
+> The steps below describe how the application is set up and configured, for reference and for
+> existing builds.
+
+---
+
 ## Requirements
+
 - Windows 10 or newer
-- VRChat (for OSC use)
-- TikTok account (optional)
-- PiShock / OwO devices (optional)
+- VRChat (optional, only if you use OSC)
+- A TikTok account (optional)
+- PiShock or OwO devices (optional)
 
 ---
 
-## Installation Steps
+## First launch
 
-1. Download Stream Connector from Gumroad From The [Full Version](https://vixenlicous.gumroad.com/l/StreamConnector)
-2. Extract the files
-3. Launch the application
-4. Allow firewall access when prompted
-5. Configure your integrations
+1. Extract the application folder to any location you choose.
+2. Run `Stream Connector.exe`.
+3. Approve the one-time Windows Firewall prompt if it appears, so the application can use its local OSC and WebSocket connections.
+4. Let the application initialize its `saved/` folders on first run.
 
----
-
-## First-Time Setup
-
-1. Open the program and enter your License Key When prompted, This only applies to full purchases otherwise
-2. Click the Drop Down in the top left and click on Configuration
-3. Click the config button
-4. Enter your TikTok Username (Case Sensitive) (Optional Skip if not using this)
-5. Enter your PiShock Username you get from [here](https://login.pishock.com/Account) (Case Sensitive) (Optional Skip if not using this)
-6. Enter your PiShock Api Key you get from [here](https://login.pishock.com/Account) (Optional Skip if not using this)
-7. Enter your Supporter Key if you have one from [here](https://vixenlicous.gumroad.com/l/StreamConnectorSupporter)
-8. Click Save
-9. Close the app
-11. Open TikFinity this requires the [desktop app](https://tikfinity.zerody.one/app/) to function for this control (Optional Skip if not using this)
-11. Re-open the app
-12. PiShock Connects and you should see your devices pull in after waiting for sync
-13. Log into [VRChat](https://store.steampowered.com/app/438100/VRChat/) (Optional Skip if not using this)
-14. Open your radial menu, go up one into options, then OSC, Enable (Optional Skip if not using this)
-15. Click the drop down menu again
-16. Click Chain Controls
-17. Click Create Chain
-18. Configure to your hearts content
+Stream Connector runs as a standard user and does not request administrator rights. The only system
+prompt you may see on first launch is the Windows Firewall dialog for local network access. No
+account, login, or activation step is required.
 
 ---
 
-## This Next Part is for [Streamer.bot](https://streamer.bot/)
+## Initial configuration
 
-1. Download the latest version [here](https://streamer.bot/downloads)
-2. Unpack or Unzip the files into their own location
-3. Start the Streamer.bot exe in the main folder like so F:\Streamer.bot-x64-1.0.4\Streamer.bot.exe
-4. When Streamer.bot loads up, Scroll down on the left hand column till you see "Servers/Clients" and click to expand it
-5. Click on WebSocket Server, Click the Start Server Button, We want to leave this to default address `127.0.0.1` and port `8080`
-6. Once Streamer.bot is started you'll see Stream Connector connect in automatically and auth with a subscribtion status
-7. At this point you should see `Address`, `Subscriptions`, `Authenticated` show `127.0.0.1` with a value of `1` and `False` for Authenticated
-8. That's It! We're Connected! That Easy! Now Go back to the Actions tab by scrolling back up in the left hand column and click on it
-9. After we've done that, we want to click the Import button at the top of Streamer.bot's Ui
-10. This will look scary but don't fear young padawan, this is only a text box!
-11. In your Streamer Kit folder under Stream Connector's Main Folder like so `F:\VRChat Extra Toys\Stream Connector\Streamer Kit`
-12. I have provided the needed beginner actions under `F:\VRChat Extra Toys\Stream Connector\Streamer Kit\Streamerbot Example`
-13. Right Click on `Streamer Bot Export Example` and edit with `Notepad`
-14. Right Click in that opened file now, click `Select All` then `Right Click` again and click `Copy`
-15. Now navigate back to that open Streamer.bot import window and `Right Click` and click `Paste`
-16. Streamer.bot will `warn you` that it contains custom code and to trust your sources but you should be seeing it say now `Stream Connector StreamerBot Basic` as the `Details` Name and contain `1` Action as the starter and `1` Trigger Que
-17. Your going to click `Import` and click `Yes` when warned again to make sure, this is by design of Streamer.bot's strict Sandbox Security
-18. Now when you click on the Action that showed up after import was done, it should show your beginner trigger example, action example and sub action
-19. Right Click on the sub action and click `Edit Sub-Action`
-20. You will need to change this code here! `string commandId = args.ContainsKey("commandId") ? args["commandId"].ToString() : "test";` to target the name of the chain in Stream Connector, where `test` is the name and its all `lower cased`!
-21. Once Edited Click `Save and Compile` and if done correctly you should be able to Right Click on the `Trigger` and click `Test Trigger`
-22. For me it showed in Stream Connectors Live Log below the Gui this output confirming the action `[PISHOCK] chunk_sent → {"count": 1, "duration_ms": 15000, "intensity": 100, "device_ids": ["21171"]}`
-23. That's it! Your all set to login into your accounts Hosted through Streamer.bot! Have Fun!
+1. Open the dropdown menu in the top left.
+2. Select **Configuration**.
+3. Set only the integrations you intend to use.
+
+Optional settings include:
+
+- TikTok username (case sensitive)
+- PiShock account and API key
+- OSC (VRChat)
+
+Any integration you do not use can be left blank without affecting the others.
 
 ---
 
-That Easy! That Simple!
-Everything runs locally!
-No cloud setup required!
+## Streamer.bot integration (optional)
+
+For automation across Twitch, YouTube, and Kick, connect Streamer.bot:
+
+1. Install [Streamer.bot](https://streamer.bot/).
+2. Extract and launch it.
+3. Open **Servers / Clients > WebSocket Server**.
+4. Start the server on `127.0.0.1:8080` (the default).
+5. Stream Connector connects automatically and subscribes to events.
+
+When connected, the WebSocket Server panel shows an active client and confirmed subscription.
+For the full integration walkthrough, see the [Streamer.bot guide](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Stream-Connector-Dev-Guide-Streamer.bot).
 
 ---
+
+## Importing the example actions
+
+A starter Streamer.bot action is included in the application's `Streamer Kit/Streamerbot Example`
+folder:
+
+1. Open the export file in the example folder.
+2. Select all of its contents and copy them.
+3. In Streamer.bot, choose **Import** and paste the contents.
+4. Confirm the import warning. Streamer.bot warns on any imported code by design; this is expected.
+5. Edit the imported sub-action to target the chain you want to trigger.
+
+---
+
+## Notes
+
+- Everything runs locally
+- No cloud services are required
+- No accounts are needed
+- No usage tracking is performed
+
+If something does not trigger as expected, check the logs first; the cause is almost always a
+configuration setting that needs adjusting.

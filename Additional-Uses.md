@@ -1,176 +1,81 @@
-Stream Connector is designed to be flexible by default.  
-While it’s commonly used for streaming and live interaction, **it is absolutely not limited to streamers**.
-
-Many users run Stream Connector purely for:
-- Personal setups
-- VRChat experiences
-- Social or group play
-- Automation projects
-- Experimental or interactive environments
-
-This page highlights **supported, intentional, and fully safe** ways people use Stream Connector beyond basic automation - whether you’re live on Twitch or just doing your own thing.
+Stream Connector is built around a general-purpose control engine, so its usefulness extends well
+beyond stream alerts. This page covers some of the broader ways it is used.
 
 ---
 
-## 🔥 Advanced Hot & Saucy Control 🤤
+## Advanced control
 
-Let’s be honest -  
-some people come here for clean automation…  
-and some people come here for the **spice**.
+Because every output runs through the same chain engine, you can build precise, repeatable behavior
+rather than one-off triggers:
 
-Both are valid.  
-And Stream Connector handles them *beautifully*.
+- Fine-grained intensity control
+- Slow, deliberate escalation over time
+- Timed sequences and releases
+- Fully scripted, multi-step behavior
+- Randomized logic that still stays within configured limits
 
-This isn’t a novelty system or a janky script stack.  
-It’s a **fully engineered orchestration engine** built for control, safety, and flexibility - whether you’re streaming, roleplaying, experimenting, or just vibing.
-
----
-
-### 🌶️ What You Can Dial In
-
-Whether you’re chasing:
-
-- 🔥 **Raw intensity**
-- 🎯 **Precise control**
-- 🎲 **Randomized chaos**
-- 🌊 **Smooth oscillation**
-- 💥 **Timed bursts**
-- 🧠 **Scripted patterns**
-- 😈 **“Surprise me” energy**
-
-Stream Connector gives you the tools to do it **deliberately and safely**.
-
-Every action is:
-- Rate-limited  
-- Safety-gated  
-- Deterministic  
-- Interruptible  
-- Fully logged  
-
-You’re always in control - even when you *want* to give some of it up.
+Nothing fires by accident, and every action is the result of an explicit configuration.
 
 ---
 
-### 🧠 Built for Power, Not Recklessness
+## Built for reliability
 
-This system doesn’t guess.
-It doesn’t spam.
-It doesn’t lose track of state.
+The engine includes safeguards that keep complex automations predictable:
 
-Behind the scenes:
-- ✅ Execution locking
-- ✅ Device-level safety gates
-- ✅ Anti-overlap protection
-- ✅ Emergency stop support
-- ✅ Graceful failure handling
-- ✅ Explicit user consent
+- Execution locks to prevent overlapping runs
+- Hard limits and execution caps
+- Device sanity checks
+- Anti-overlap enforcement
+- Emergency stop controls
 
-Which means:
-- No runaway triggers  
-- No surprise behavior  
-- No “oops” moments  
-
-Just clean, predictable control - every time.
+The goal is controlled, dependable behavior under load, not unpredictable output.
 
 ---
 
-### 😏 No Judgment. No Limits.
+## Personal and interactive use
 
-Whether you’re using Stream Connector for:
-- Immersion
-- Expression
-- Roleplay
-- Control systems
-- Interactive environments
-- Or pure experimental chaos
+Stream Connector is also used for immersive and interactive personal setups, including
+expression-driven and power-dynamic experiences. The engine supports these the same way it supports
+everything else:
 
-You’re supported.
+- Local-only execution
+- No data collection
+- No hidden behavior
+- Reversible, opt-in actions
 
-No assumptions.  
-No restrictions.  
-No moral panic.
-
-You decide how far it goes.
+There is no single intended workflow; you configure the behavior you want.
 
 ---
 
-## 👕 Managing VRChat Avatar Clothing Presets
+## VRChat avatar control
 
-Stream Connector can dynamically manage avatar outfit states using OSC and internal logic.
+Beyond simple toggles, the engine can manage avatar state in a structured way:
 
-### Common Uses
-- Toggle clothing or accessories
-- Swap outfits based on:
-  - Timers
-  - Scene changes
-  - Events or conditions
-- Trigger visual changes using:
-  - Buttons
-  - Chains
-  - External tools
-
-Because the system tracks avatar parameters in real time, you can:
-- Create clean transitions
+- Toggle clothing and accessories
+- Chain visual states and transitions
 - Prevent conflicting states
-- Chain outfit changes into larger interactions
+- Keep transitions deterministic
 
-Perfect for:
-- Roleplay
-- Performance avatars
-- Themed events
-- Personal expression setups
+This turns an avatar from a static appearance into a reactive system.
 
 ---
 
-## 🎮 Multi-Device Orchestration (Solo or Social)
+## Multi-device orchestration
 
-Stream Connector supports **multi-device control**, even outside of streaming contexts.
+When several devices are connected, they can be coordinated as a group:
 
-### Example Use Cases
-- Shared device sessions with friends
-- Cooperative or competitive interactions
-- Party-style experiences
-- Group-controlled environments
-- Private experimentation
-
-You can:
-- Control multiple devices at once
-- Apply weighted or randomized targeting
-- Prevent repeat hits
-- Synchronize actions across users
-
-All powered by the same deterministic engine - stable, predictable, and safe even under heavy interaction.
+- Drive multiple devices at once
+- Shared and weighted device targeting
+- Group interaction logic
+- Synchronized, intentional output
 
 ---
 
-## ⚠ Important Notes
+## Safety model
 
-- All advanced features are **opt-in**
-- Nothing activates without user configuration
-- Consent and control are always required
-- Safety systems are always active
-- Emergency stop is always available
+Across all of these use cases, the same principles apply:
 
----
-
-## 💜 Final Thoughts
-
-Stream Connector isn’t just a streaming tool.
-
-It’s a **control platform**.
-
-Whether you’re:
-- Managing visuals
-- Building interactive systems
-- Exploring creative expression
-- Running private setups
-- Or pushing technical boundaries
-
-Stream Connector adapts to *you*.
-
----
-
-✨ **Stream Connector - Built for control. Designed for freedom.** ✨  
-🔥 Stay spicy.  
-🖤 Stay safe.  
-⚡ Stay in control.
+- Nothing runs without configuration
+- Safety systems remain active
+- Behavior is explicit and reversible
+- You remain in control of every action

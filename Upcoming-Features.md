@@ -1,103 +1,70 @@
-## 🔥 Advanced Control & High-Voltage Play
+# Roadmap
 
-Stream Connector isn’t shy - and neither are you.
+Stream Connector is in active re-development. This is the working roadmap: what has recently landed,
+what the engine is being built toward, and the items that are next. Because the project is being
+rebuilt, dates are targets and specifics can change as work progresses. For the full version history,
+see the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/changelog).
 
-This system was built for creators who want **precision when it matters**, **chaos when it’s earned**, and **control when things get intense**. Whether you’re orchestrating complex interactions, dialing in perfect timing, or letting the system take the wheel for a moment… Stream Connector handles it cleanly, safely, and with confidence.
-
-No guesswork.  
-No crossed wires.  
-Just beautifully controlled execution.
-
----
-
-## 💋 Intimate Device Control (Extended Features)
-
-Stream Connector’s advanced orchestration layer unlocks **deep, responsive, and intentionally designed control paths** for supported devices.
-
-This isn’t a gimmick.  
-This isn’t a toy wrapper.  
-This is a full execution engine.
-
-### What This Enables
-
-- Real-time device control with deterministic timing  
-- Pattern-based intensity changes  
-- Multi-device synchronization  
-- Partner-driven or audience-driven interaction  
-- Controlled randomness (because chaos should still behave)  
-- Integration with existing chains, timers, and logic flows  
-
-Everything is:
-- 🔒 Local-only  
-- 🧠 Logic-driven  
-- 🛑 Fully opt-in  
-- 🎯 Under your control at all times  
-
-Your setup. Your rules.
-Everything runs through a deterministic execution engine, so even when things get wild - the system stays rock "*gulp*" solid.
+> **Stream Connector is not yet available for purchase.** Its store listings and pricing are being
+> finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
 
 ---
 
-## 💥 What’s New in v6.3.0 - Engine Upgrade
+## Upcoming
 
-This release tightens the bolts, sharpens the blade, and makes everything feel *dangerously smooth*.
+### VixForge Haptics Nexus Release - *Planned (TBD)*
 
-### 🚀 Core Engine Enhancements
-- Unified execution pipeline across PiShock, OSC, OwO, and hybrid chains  
-- Centralized event dispatcher for consistent ordering  
-- Deterministic execution even under heavy load  
-- Execution state persistence across chained triggers  
+VixForge Haptics Nexus debuts as a dedicated, haptics-only sister application built on the unified
+v6/v7 execution engine. It omits streaming event sources for a lean footprint while introducing an
+encrypted secure store, per-actuator hardware routing, and high-frequency custom OSC triggers.
 
-### 🧠 Logic & Stability
-- Fixed skipped executions in chained flows  
-- Corrected stale device state reuse  
-- Eliminated execution overlap edge cases  
-- Hardened event lifecycle tracking  
+- Compiles as a standalone edition, fully excluding TikTok, TikFinity, and Streamer.bot modules for a pure VRChat and hardware focus.
+- Migrates sensitive user configurations, PiShock device caches, and license states to an encrypted SQLite secure store (secure.db) using deterministic, machine-bound fingerprinting.
+- Deploys a Custom OSC trigger system that evaluates arbitrary OSC addresses at high frequency to drive live, proportional fan-out across Intiface, PiShock, and OwO continuous drives.
+- Overhauls Intiface routing to support per-actuator interval limits and stepping, enabling concurrent, distinct waveform modes on complex multi-actuator hardware.
+- Consolidates OSC noise and filter data into a WAL-enabled SQLite FilterStore with cache-first loading, eliminating per-message filesystem reads on the OSC hot path.
+- Transitions logging to a bounded SQLite sink that retains session history across runs.
+- Integrates an edition-aware Discord Rich Presence on a dedicated worker so the main OSC and hardware loops stay undisrupted.
 
-### 🎨 UI & UX Polish
-- Header alignment and layout drift fixed  
-- Delta columns now behave correctly  
-- Reduced UI jitter during high-frequency updates  
-- Cleaned up dynamic row rendering  
+### Stream Connector Release - *Planned (TBD)*
 
-### 🔐 Security & Safety
-- Hardened execution gating  
-- No overlapping dispatches  
-- Improved device ownership validation  
-- Stronger protection against external trigger abuse  
+The core live-streaming event ingestion engine, built on the unified v6/v7 execution engine. This
+milestone focuses on high-throughput event processing, database-backed configuration, and workspace
+lifecycle management.
 
-### ⚡ Performance Gains
-- Faster dispatch under load  
-- Reduced thread contention  
-- Optimized UI refresh cycles  
-- Reduced file I/O  
-- Improved mDNS behavior  
+- Maintains full orchestration of the live-streaming pipeline: native, concurrent hooks for TikTok, TikFinity, and Streamer.bot.
+- Centralizes parameter and OSC filters into a single SQLite database, replacing legacy JSON files to reduce disk I/O on the streaming hot path.
+- Adds a UI for real-time visualization, editing, and live hot-reloading of active parameter filters.
+- Shares the unified encrypted secure store (secure.db) to lock down stream keys, OAuth tokens, and platform credentials.
+- Isolates incoming WebSocket and webhook loops into dedicated worker threads to protect the core pipeline during audience event floods.
+- Routes backup files into dedicated directories to prevent workspace decay during high-volume sessions.
 
-### 🧰 Developer Improvements
-- Single-source-of-truth execution model  
-- Normalized layout logic  
-- Cleaned event flow handling  
-- Expanded debug hooks  
-- Architecture aligned with upcoming modular expansion  
+### Exploring
+
+- **Audio Sync trigger** - read a live audio signal and drive outputs from it, syncing haptics, OSC, and chains to music or voice in real time (continuous and threshold modes, fanning out to every enabled integration).
+- **bHaptics gear** - TactSuit and Tactosy wearables as another haptic output, driven by the same triggers and chains as the OwO vest.
+- **Razer Wyvern haptics** - Razer Wyvern hardware as an output for chains and live touch.
+- **GiggleTech haptics** - native GiggleTech OSC pat/vibration hardware reacting to VRChat proximity, wired into the same trigger and chain system.
 
 ---
 
-## 🖤 Final Thoughts
+## Ongoing Focus
 
-Stream Connector isn’t here to judge how you use it.
+- **Stability** - keeping the execution engine dependable under sustained, heavy use: deterministic dispatch, no double-firing, reliable stop controls.
+- **Broader device support** - widening the command surface and known-device coverage so more hardware works out of the box.
+- **Deeper VRChat integration** - more from OSCQuery and SPS / OGB: richer live-touch, cleaner avatar-change handling, and drift-free state.
+- **Better cyber security** - ongoing monitoring and remediation of new CVE flaws in dependencies.
 
-It’s here to:
-- Respond instantly  
-- Stay stable under pressure  
-- Give you absolute control  
-- And never surprise you in the wrong way  
+---
 
-Whether you’re building:
-- Interactive performances  
-- Social experiences  
-- Experimental setups  
-- Or something a little more… *charged*  
+## Recently Shipped
 
-Stream Connector adapts to you.
+- **v7.2.0** - Manage Filters UI, a unified OSC filters database (filters.db), and clean backup foldering.
+- **v7.1.0** - Optional, edition-aware Discord Rich Presence through your local Discord app only.
+- **v7.0.0** - Custom OSC trigger (drive from any OSC parameter), per-device motor-selection modes, and a true hard stop for the running chain.
+- **v6.12.0** - Persistent session logs in a size-capped local database and a quieter antivirus/sandbox footprint.
+- **v6.11.0** - One-time license activation with a 14-day offline grace window and an encrypted, machine-bound settings store (secure.db).
+- **v6.10.0** - Per-actuator Interval/Step tuning, full multi-motor drive, and custom SPS/OGB contact names.
+- **v6.9.0** - Live VRChat touch (SPS / OGB) as a first-class input and the full Buttplug command surface on protocol v4.
 
-✨ **Your setup. Your rules. Your control.** ✨  
+For the complete list, see the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/changelog).
