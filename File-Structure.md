@@ -52,8 +52,7 @@ saved/config/
 │   └── *.json       # Registered PiShock devices
 │
 ├── filters/
-│   ├── noisy_parameters.json   # User-defined log filtering
-│   └── nuclear.json            # Aggressive debug filtering
+│   └── filters.db              # Noisy + nuclear OSC filters (Manage Filters UI)
 │
 ├── routing/                     # (v6.3+)
 │   └── osc_config.json          # OSC / VRChat network config
