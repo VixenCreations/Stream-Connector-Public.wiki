@@ -10,8 +10,8 @@ A paid license requires a one-time activation with your purchase email + license
 
 ## Paid License Rules
 - Single-user license - activate once with your purchase email + license key
-- Credentials stored encrypted and locally (machine-bound)
-- Keeps working offline within a grace window between online re-checks
+- Your key and email are stored locally, in the app's own database, and no hardware identifier is collected
+- Keeps working offline for up to 90 days between successful online re-checks, and a server outage never locks you out
 - No refunds (digital product) - full terms are provided with your purchase
 - No resale, sublicensing, or sharing of license keys
 
@@ -24,8 +24,14 @@ A purchase that is refunded, charged back, or disputed will fail its license re-
 - No cloud dependency
 - No telemetry
 - Secure WebSocket handling - more in [Security & Network Architecture](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Security-&-Network-Architecture)
-- VirusTotal validated
-- Windows Defender validated [every build](https://github.com/VixenCreations/Stream-Connector-Public/tree/main/Windows%20Defender%20Latest)
+- Every release is scanned on VirusTotal before it ships, and the results are published
+
+**About antivirus warnings, honestly.** Stream Connector is a packaged Python app with a
+self-signed certificate and few downloads, so a handful of engines out of about seventy will give it
+a generic machine-learning verdict. That includes Windows Defender at times. These are false
+positives, and the [Security](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Security)
+page explains each behaviour that causes one and why it is there. We are not going to tell you the
+app is "Defender validated" when it is not.
 
 The free tier never phones home. A paid license makes exactly one kind of outbound call: it contacts the Gumroad license API to verify your key at activation and periodically afterward, sending only your license key and purchase email. No analytics, no usage tracking.
 
