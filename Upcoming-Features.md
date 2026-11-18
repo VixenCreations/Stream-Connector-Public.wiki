@@ -1,9 +1,8 @@
 # Roadmap
 
-Stream Connector is in active re-development. This is the working roadmap: what has recently landed,
-what the engine is being built toward, and the items that are next. Because the project is being
-rebuilt, dates are targets and specifics can change as work progresses. For the full version history,
-see the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/changelog).
+This is where Stream Connector is headed: what just landed, what is being worked on, and what comes
+next. Dates are targets, and details can change as the work goes on. For the full version history, see
+the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/changelog).
 
 > **Stream Connector is not yet available for purchase.** Its store listings and pricing are being
 > finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
@@ -12,32 +11,43 @@ see the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/doc
 
 ## Upcoming
 
+### Rust Rewrite - *In Progress (TBD)*
+
+Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. Each part is
+checked step by step against the current app, so it behaves the same. The
+[Rust Rewrite](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Rust-Rewrite) page has the details.
+
+- Done: saved data, VRChat OSC, avatar loading, chains, live touch and live touch shapes
+- Built: Intiface Central, PiShock and the OwO vest, not yet hooked into chains
+- Screens: OSC Controls is done. Chain Controls is in progress, and the chain editor works
+- Next: device settings in the chain editor, chain import and export, then Configuration, PiShock Controls and Support
+
+### Easter eggs - *Planned (TBD)*
+
+Trying to break the app on purpose? It might have something to say about that. Easter eggs are coming
+to both the current app and the new Rust app.
+
+- They change what the app says, never what it does. Anything that would break something is still caught, same as now
+- An easter egg never sets off a device, and the stop buttons always stop right away
+
 ### VixForge Haptics Nexus Release - *Planned (TBD)*
 
-VixForge Haptics Nexus debuts as a dedicated, haptics-only sister application built on the unified
-v6/v7 execution engine. It omits streaming event sources for a lean footprint while introducing
-per-actuator hardware routing and high-frequency custom OSC triggers.
+VixForge Haptics Nexus is the haptics-only edition, for VRChat and your devices. It leaves out the
+streaming side, so it stays small and focused.
 
-- Compiles as a standalone edition, fully excluding TikTok, TikFinity, and Streamer.bot modules for a pure VRChat and hardware focus.
-- Consolidates settings, saved devices, license state, controls, chains, and logs into a single local SQLite database (saved/app.db) that is easy to back up and easy to reset.
-- Deploys a Custom OSC trigger system that evaluates arbitrary OSC addresses at high frequency to drive live, proportional fan-out across Intiface, PiShock, and OwO continuous drives.
-- Overhauls Intiface routing to support per-actuator interval limits and stepping, enabling concurrent, distinct waveform modes on complex multi-actuator hardware.
-- Consolidates OSC noise and filter data into a WAL-enabled SQLite FilterStore with cache-first loading, eliminating per-message filesystem reads on the OSC hot path.
-- Transitions logging to a bounded SQLite sink that retains session history across runs.
-- Integrates an edition-aware Discord Rich Presence on a dedicated worker so the main OSC and hardware loops stay undisrupted.
+- Works with Intiface Central, PiShock, the OwO vest, GiggleTech and DG-LAB Coyote V3
+- Live touch from SPS / OGB, and a Custom OSC trigger that drives your devices from any avatar parameter
+- Tune each motor on a toy separately, with its own Interval and Step
+- Manage Filters lets you see and change which noisy avatar parameters the app ignores, with no restart
+- Your settings, devices, controls, chains and logs live in one local file, `saved/app.db`, so backing up or starting fresh is easy
 
 ### Stream Connector Release - *Planned (TBD)*
 
-The core live-streaming event ingestion engine, built on the unified v6/v7 execution engine. This
-milestone focuses on high-throughput event processing, database-backed configuration, and workspace
-lifecycle management.
+VixForge Stream Connector is the full edition: everything in Haptics Nexus, plus your stream. Events
+from your stream can run chains and drive your devices.
 
-- Maintains full orchestration of the live-streaming pipeline: native, concurrent hooks for TikTok, TikFinity, and Streamer.bot.
-- Centralizes parameter and OSC filters into a single SQLite database, replacing legacy JSON files to reduce disk I/O on the streaming hot path.
-- Adds a UI for real-time visualization, editing, and live hot-reloading of active parameter filters.
-- Shares the unified single-database store (saved/app.db), keeping settings, saved devices, controls, chains, and logs in one local file with no cloud component.
-- Isolates incoming WebSocket and webhook loops into dedicated worker threads to protect the core pipeline during audience event floods.
-- Routes backup files into dedicated directories to prevent workspace decay during high-volume sessions.
+- TikTok gifts, subscriptions and diamond counts, through TikFinity
+- Streamer.bot can run any chain, so its Twitch, YouTube, Kick and timer triggers can too
 
 ### Exploring
 
@@ -49,10 +59,10 @@ lifecycle management.
 
 ## Ongoing Focus
 
-- **Stability** - keeping the execution engine dependable under sustained, heavy use: deterministic dispatch, no double-firing, reliable stop controls.
-- **Broader device support** - widening the command surface and known-device coverage so more hardware works out of the box.
-- **Deeper VRChat integration** - more from OSCQuery and SPS / OGB: richer live-touch, cleaner avatar-change handling, and drift-free state.
-- **Better cyber security** - ongoing monitoring and remediation of new CVE flaws in dependencies.
+- **Stability** - keeping the app steady through long, busy sessions, with chains that fire once and stop buttons that stop right away.
+- **Broader device support** - more devices, and more of what each device can do, working right out of the box.
+- **Deeper VRChat integration** - more from OSCQuery and SPS / OGB: richer live touch, smoother avatar changes, and values that stay in step with your avatar.
+- **Better security** - watching for security fixes in the libraries the app uses, and updating them as fixes come out.
 
 ---
 
