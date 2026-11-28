@@ -4,8 +4,8 @@ This is where Stream Connector is headed: what just landed, what is being worked
 next. Dates are targets, and details can change as the work goes on. For the full version history, see
 the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/changelog).
 
-> **Stream Connector is not yet available for purchase.** Its store listings and pricing are being
-> finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
+> **The Python app is free and fully unlocked.** The paid Rust app is not yet available for purchase.
+> Its store listings and pricing are being finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
 
 ---
 
@@ -19,8 +19,8 @@ checked step by step against the current app, so it behaves the same. The
 
 - Done: saved data, VRChat OSC, avatar loading, chains, live touch and live touch shapes
 - Built: Intiface Central, PiShock and the OwO vest, not yet hooked into chains
-- Screens: OSC Controls is done. Chain Controls is in progress, and the chain editor works
-- Next: device settings in the chain editor, chain import and export, then Configuration, PiShock Controls and Support
+- Screens: OSC Controls, Chain Controls (with the full chain editor) and PiShock Controls are done
+- Next: Configuration, then Support
 
 ### Easter eggs - *Planned (TBD)*
 
@@ -29,6 +29,15 @@ to both the current app and the new Rust app.
 
 - They change what the app says, never what it does. Anything that would break something is still caught, same as now
 - An easter egg never sets off a device, and the stop buttons always stop right away
+
+### Joystick TV - *In Progress (TBD)*
+
+Joystick TV is coming to Stream Connector in the new Rust app. Tips, follows, subscriptions and chat
+commands from your Joystick TV stream can run your chains.
+
+- Built: signing in with your Joystick TV account, staying connected, and the four chain triggers
+- Tips can be limited to an amount range or a tip menu item. Chat commands work like !buzz
+- Next: testing with streamers on live Joystick TV streams
 
 ### VixForge Haptics Nexus Release - *Planned (TBD)*
 
