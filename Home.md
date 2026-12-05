@@ -1,7 +1,7 @@
-> **Project status:** Stream Connector is in active development and preparing for release. The
-> current Python app is **free and fully unlocked**, in both editions. A paid
-> [Rust app](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Rust-Rewrite) is on the way, and its [pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing) is provisional and
-> subject to change. This documentation describes the current feature set while work continues.
+> **Free download:** The Python app is out, **free and fully unlocked** in both editions. Get
+> [Stream Connector](https://vixenlicous.gumroad.com/l/stream-connector) or
+> [VixForge Haptics Nexus](https://vixenlicous.gumroad.com/l/hapticsnexus-free) on Gumroad. A paid
+> [Rust app](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Rust-Rewrite) is in testing, and its [pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing) may still change.
 
 ## The unified toolkit for VRChat, TikTok, and real-time interactivity
 
