@@ -13,37 +13,99 @@ the [Changelog](https://vixencreations.github.io/Stream-Connector-Public/docs/ch
 
 ### Rust Rewrite - *In Progress (TBD)*
 
-Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. Each part is
-checked step by step against the current app, so it behaves the same. The
-[Rust Rewrite](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Rust-Rewrite) page has the details.
+Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a new window. Each part is checked step by step against the current app, so it behaves the same. The [Rust Rewrite](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Rust-Rewrite) page has the details.
 
 - Done: saved data, VRChat OSC, avatar loading, chains, live touch and live touch shapes
 - Done: Intiface Central, PiShock and GiggleTech in chains and live touch, and Discord presence
-- Built: DG-LAB Coyote V3 and the OwO vest
-- Screens: OSC Controls, Chain Controls (with the full chain editor), PiShock Controls and Configuration are done
-- Next: Support
+- Built: DG-LAB Coyote V3, the OwO vest, Lovense, chatbox messages, starter chains and the setup assistant
+- Built: PiShock over USB, and serial devices: your own builds, TCode strokers, OpenShock hubs and the Lovense USB dongle
+- Screens: every screen is in. The Rust App Guide has a picture of each one
+- Built: light and dark themes that can follow Windows, your own colors, and a fresh look
+- Built: steps that wait a set time, starter chains made for your avatar, and an Automations screen
+- Next: TikFinity, Streamer.bot and the local API
 
 ### Easter eggs - *Planned (TBD)*
 
-Trying to break the app on purpose? It might have something to say about that. Easter eggs are coming
-to both the current app and the new Rust app.
+Trying to break the app on purpose? It might have something to say about that. Easter eggs are coming to both the current app and the new Rust app.
 
 - They change what the app says, never what it does. Anything that would break something is still caught, same as now
 - An easter egg never sets off a device, and the stop buttons always stop right away
 
 ### Joystick TV - *In Progress (TBD)*
 
-Joystick TV is coming to Stream Connector in the new Rust app. Tips, follows, subscriptions and chat
-commands from your Joystick TV stream can run your chains.
+Joystick TV is coming to Stream Connector in the new Rust app. Tips, follows, subscriptions and chat commands from your Joystick TV stream can run your chains.
 
 - Built: signing in with your Joystick TV account, staying connected, and the four chain triggers
 - Tips can be limited to an amount range or a tip menu item. Chat commands work like !buzz
+- Built: goals, tip for time, timers, and waits and limits for chat commands
 - Next: testing with streamers on live Joystick TV streams
+
+### Chatbox messages - *In Progress (TBD)*
+
+Your VRChat chatbox can show a list of messages that take turns, and chains can post their own. Coming to the new Rust app.
+
+- Built: write a few lines, pick how long each one stays up, and they cycle in order or at random
+- Built: the time and your avatar in a message, and a chain step that posts one, like "Thanks for the follow!"
+- Built: your devices and their battery, the song playing on your PC, stream uptime, and CPU and RAM use
+- Next: more live details, like the last tip on stream
+
+### Starter chains for streamers - *In Progress (TBD)*
+
+Ready-made chains you can add in one click and then make your own, instead of building every chain from scratch.
+
+- Built: Joystick TV tips at four sizes, follows, subscriptions, a !buzz chat command, and live touch
+- They use the devices you have connected. PiShock starter chains only vibrate, and DG-LAB starts unticked
+- Built: sets for your avatar: finishers near the end of a buzz, build-ups, !edge with drip, touch reactions, PCS lust, RimoShop positions and stream routines
+- Next: sets for TikTok gifts once TikFinity is in the new app
+
+### Setup assistant - *In Progress (TBD)*
+
+A first-run guide that finds what you have and gets your first chain working in a few clicks.
+
+- Built: it opens the first time you start the new app, and again from Support
+- Finds VRChat, Intiface Central and the devices you have already set up
+- Reads the avatar you are wearing and spots its SPS / OGB touch zones
+- Offers the starter chains, then ends with a short, gentle test so you know it all works
+
+### Lovense over Bluetooth - *In Progress (TBD)*
+
+Connect Lovense toys straight from the app over your PC's Bluetooth, with nothing else to install. Intiface Central keeps working just like it does now.
+
+- Built: connecting toys over your PC's Bluetooth, and using them in chains and live touch
+- Built: the Lovense USB dongle, both models, for PCs without Bluetooth. Tested with a real Hush
+- Vibration, rotation, thrusting, depth and air control, for the toys that have them
+- We are also looking at toys with sensors, like Mission 2, sending what they feel back to your avatar
+
+### USB devices - *In Progress (TBD)*
+
+Plug devices into your PC with a USB cable and drive them straight from the new app, with no Intiface Central and no cloud service in between.
+
+- Built: your PiShock hub over USB. Its shockers keep working when PiShock's servers are down, and the emergency stop reaches them
+- Built: your own Arduino or ESP32 build, with the line it should get for each power level
+- Built: TCode strokers like OSR2 and SR6, OpenShock hubs, and the Lovense USB dongle
+- Next: testing TCode and OpenShock with real devices
+
+### Automations - *In Progress (TBD)*
+
+Everyday helpers in the new Rust app that run on their own, so you can stay in the moment.
+
+- Built: an AFK helper that stops your toys and posts an AFK line, then picks up again when you are back
+- Built: face automation for avatars with face tracking but no tracker: blinks, eye movement and a mouth that follows your voice
+- Built: chatbox reminders, outfit presets you can turn into chains, and a panic hotkey that stops everything
+- Next: testing in VRChat
+
+### Printers - *Planned (TBD)*
+
+Yes, really: a chain can print. Hook up a label or receipt printer and print a viewer's name when they tip or subscribe.
+
+- Works with any printer Windows can already print to, over USB or Bluetooth
+- You write the label, with places for the viewer's name, the tip and the time
+- A print limit for each stream, so a tip storm can't empty the roll
+- Small Bluetooth thermal printers that Windows has no driver for may follow later
 
 ### VixForge Haptics Nexus Release - *Planned (TBD)*
 
-VixForge Haptics Nexus is the haptics-only edition, for VRChat and your devices. It leaves out the
-streaming side, so it stays small and focused.
+VixForge Haptics Nexus is the haptics-only edition, for VRChat and your devices. It leaves out the streaming side, so it stays small and focused.
 
 - Works with Intiface Central, PiShock, the OwO vest, GiggleTech and DG-LAB Coyote V3
 - Live touch from SPS / OGB, and a Custom OSC trigger that drives your devices from any avatar parameter
@@ -51,10 +113,9 @@ streaming side, so it stays small and focused.
 - Manage Filters lets you see and change which noisy avatar parameters the app ignores, with no restart
 - Your settings, devices, controls, chains and logs live in one local file, `saved/app.db`, so backing up or starting fresh is easy
 
-### Stream Connector Release - *Planned (TBD)*
+### VixForge Stream Connector Release - *Planned (TBD)*
 
-VixForge Stream Connector is the full edition: everything in Haptics Nexus, plus your stream. Events
-from your stream can run chains and drive your devices.
+VixForge Stream Connector is the full edition: everything in Haptics Nexus, plus your stream. Events from your stream can run chains and drive your devices.
 
 - TikTok gifts, subscriptions and diamond counts, through TikFinity
 - Streamer.bot can run any chain, so its Twitch, YouTube, Kick and timer triggers can too
