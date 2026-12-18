@@ -22,6 +22,7 @@ Stream Connector and VixForge Haptics Nexus are being rebuilt in Rust, with a ne
 - Screens: every screen is in. The Rust App Guide has a picture of each one
 - Built: light and dark themes that can follow Windows, your own colors, and a fresh look
 - Built: steps that wait a set time, starter chains made for your avatar, and an Automations screen
+- Built: 18 overlays for OBS, OpenShock, printing, and the License screen
 - Next: TikFinity, Streamer.bot and the local API
 
 ### Easter eggs - *Planned (TBD)*
@@ -38,6 +39,7 @@ Joystick TV is coming to Stream Connector in the new Rust app. Tips, follows, su
 - Built: signing in with your Joystick TV account, staying connected, and the four chain triggers
 - Tips can be limited to an amount range or a tip menu item. Chat commands work like !buzz
 - Built: goals, tip for time, timers, and waits and limits for chat commands
+- Built: chat, tips and goals on your stream with the overlays
 - Next: testing with streamers on live Joystick TV streams
 
 ### Chatbox messages - *In Progress (TBD)*
@@ -47,7 +49,8 @@ Your VRChat chatbox can show a list of messages that take turns, and chains can 
 - Built: write a few lines, pick how long each one stays up, and they cycle in order or at random
 - Built: the time and your avatar in a message, and a chain step that posts one, like "Thanks for the follow!"
 - Built: your devices and their battery, the song playing on your PC, stream uptime, and CPU and RAM use
-- Next: more live details, like the last tip on stream
+- Built: what viewers can do right now, and the name and tip that set a chain off
+- Next: testing in VRChat
 
 ### Starter chains for streamers - *In Progress (TBD)*
 
@@ -76,6 +79,25 @@ Connect Lovense toys straight from the app over your PC's Bluetooth, with nothin
 - Vibration, rotation, thrusting, depth and air control, for the toys that have them
 - We are also looking at toys with sensors, like Mission 2, sending what they feel back to your avatar
 
+### Stream overlays - *In Progress (TBD)*
+
+Overlays for OBS that react to your stream, your chains and your toys. They live on the Stream Toys screen in the new Rust app, and run on your own PC.
+
+- Built: a tip jar, a spin wheel with your own prizes, tug of war, a hype meter, token rain and top tippers
+- Built: a chat box, alerts, recent events, goals, and interaction text that shows what viewers can do right now
+- Built: toy status, touch pulse, toy reactions, now playing, and starting soon, be right back and end screens
+- Built: your own MP3 for any sound, each with its own volume
+- Next: testing in OBS on live streams
+
+### OpenShock - *In Progress (TBD)*
+
+OpenShock shockers work in the new Rust app next to PiShock ones, in chains, live touch and the emergency stop.
+
+- Built: connect with a token from your OpenShock account, with no PiShock account needed
+- Built: your own shockers and ones shared with you, and your own OpenShock server if you run one
+- Built: an OpenShock hub on a USB cable, as a serial device
+- Next: testing with real shockers
+
 ### USB devices - *In Progress (TBD)*
 
 Plug devices into your PC with a USB cable and drive them straight from the new app, with no Intiface Central and no cloud service in between.
@@ -94,20 +116,21 @@ Everyday helpers in the new Rust app that run on their own, so you can stay in t
 - Built: chatbox reminders, outfit presets you can turn into chains, and a panic hotkey that stops everything
 - Next: testing in VRChat
 
-### Printers - *Planned (TBD)*
+### Printers - *In Progress (TBD)*
 
 Yes, really: a chain can print. Hook up a label or receipt printer and print a viewer's name when they tip or subscribe.
 
-- Works with any printer Windows can already print to, over USB or Bluetooth
-- You write the label, with places for the viewer's name, the tip and the time
-- A print limit for each stream, so a tip storm can't empty the roll
+- Built: any printer Windows can already print to, over USB or Bluetooth, normal or receipt
+- Built: you write the note, with places for the viewer's name, the tip and their message
+- Built: a print limit for each stream, so a tip storm can't empty the roll
+- Next: testing with real printers
 - Small Bluetooth thermal printers that Windows has no driver for may follow later
 
 ### VixForge Haptics Nexus Release - *Planned (TBD)*
 
 VixForge Haptics Nexus is the haptics-only edition, for VRChat and your devices. It leaves out the streaming side, so it stays small and focused.
 
-- Works with Intiface Central, PiShock, the OwO vest, GiggleTech and DG-LAB Coyote V3
+- Works with Intiface Central, Lovense, PiShock, OpenShock, the OwO vest, GiggleTech and DG-LAB Coyote V3
 - Live touch from SPS / OGB, and a Custom OSC trigger that drives your devices from any avatar parameter
 - Tune each motor on a toy separately, with its own Interval and Step
 - Manage Filters lets you see and change which noisy avatar parameters the app ignores, with no restart
