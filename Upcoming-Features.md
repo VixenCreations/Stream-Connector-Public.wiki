@@ -59,6 +59,7 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 The latest updates to the free Python app.
 
+- **v7.6.7** - The app only follows the VRChat on your own PC, and everything inside it is up to date.
 - **v7.6.6** - PiShock keeps working while its website is down, and old avatar controls clean themselves up.
 - **v7.6.5** - TikTok gift chains run the way they should, combos and big gifts included.
 - **v7.6.4** - The OwO app and the Visualizer both feel your sensations, and the app loads the avatar you're wearing.
