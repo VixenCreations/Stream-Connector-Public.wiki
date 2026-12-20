@@ -13,22 +13,34 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 |---|---|---|
 | **Joystick TV** | Live testing | Tips, follows, subscriptions and chat commands run your chains. |
 | **Lovense over Bluetooth** | Live testing | Connect your toys straight from the app, with nothing else to install. |
-| **PiShock** | Live testing | Your shockers in chains, with an Emergency Stop for all of them. |
+| **PiShock** | Live testing | Your shockers in chains, over the internet or USB, with an Emergency Stop for all of them. |
 | **Live touch** | Live testing | Your devices follow touch on your avatar. |
+| **Panic hotkey** | Live testing | One key stops every device and clears the queue, from any program. |
 | **Stream overlays** | Live testing | Overlays for OBS, like a tip jar, a spin wheel and a chat box. |
 | **Chatbox messages** | Live testing | Messages that take turns in your VRChat chatbox. |
 | **Setup and starter chains** | Live testing | Finds your devices, then adds ready-made chains in one click. |
-| **Joystick TV goals and timers** | Needs testing | Tip goals, tip for time, and chains that run every few minutes. |
-| **Automations** | Needs testing | An AFK helper, face automation, reminders, outfits and a panic hotkey. |
+| **Goals, tip for time and timers** | Needs testing | Goals your viewers fill up, tips that buy time, and chains that run every few minutes. |
+| **Automations** | Needs testing | An AFK helper, face automation, reminders and outfits. |
 | **VRChat controls** | Needs testing | Chains that move you, switch or resize your avatar, and work the camera. |
 | **OpenShock** | Needs testing | Your OpenShock shockers, right next to your PiShock ones. |
 | **OwO vest and DG-LAB Coyote** | Needs testing | Both work in chains and live touch, like in the Python app. |
-| **USB devices** | Needs testing | PiShock and OpenShock hubs, TCode strokers and your own builds, over a cable. |
+| **USB devices** | Needs testing | OpenShock hubs, TCode strokers and your own builds, over a cable. |
 | **Printing** | Needs testing | A printed note for every tip, on a normal or receipt printer. |
 | **Live reaction** | Needs testing | Your webcam slams onto the stream when a chain goes off, so viewers see it in VR and in real life. |
 | **Chat commands for overlays** | Needs testing | Viewers spin the wheel or ask for the top tippers, and your mods put up your screens. |
 | **TikTok, Streamer.bot and the local API** | Needs testing | Gifts, subs and other stream events run your chains, like in the Python app. |
 | **Pick your features** | Needs testing | Switch off what you don't use, like VRChat, toys or stream tools, and the app hides it. |
+| **Overlays your way** | Needs testing | Your own words, fonts, colors and pictures on every overlay, and you pick which toys and goals show. |
+| **Follows, raids and chat from anywhere** | Needs testing | Events from TikTok and Streamer.bot run your chains too, like the ones from Joystick TV. |
+| **Keyboard keys for chains** | Needs testing | Run a chain with one key from any program, or with a Stream Deck button. |
+| **Backup and restore** | Needs testing | All your chains and settings in one file, ready for another PC. |
+| **Shock limit** | Needs testing | One limit that no PiShock or OpenShock shock ever goes over. |
+| **Toy sensors** | Needs testing | Squeeze, press or move a toy to start a chain or move something on your avatar. |
+| **Easter eggs** | Needs testing | For anyone who tries to break the app on purpose. They change what it says, never what it does. |
+| **Hidden names** | Needs testing | Keeps rude names and trolls off your overlays, and out of your chains if you like. |
+| **Addresses and ports** | Needs testing | Point the app at another PC or port without opening a file. |
+| **Moving over from the Python app** | Needs testing | The new app finds your chains, devices and settings, and brings them over. |
+| **VRChat in a shared home** | Needs testing | The app sticks to the VRChat on your own PC when someone else at home plays too. |
 
 - **Live testing:** testers use it on real streams and devices.
 - **Needs testing:** in the test app, waiting for its first real try.
@@ -39,14 +51,8 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 | What | Status | In short |
 |---|---|---|
-| **Overlays your way** | Up next | Your own words, fonts, colors and pictures on every overlay, and you pick which toys and goals show. |
-| **Follows, raids and chat from anywhere** | Up next | Events from TikTok and Streamer.bot run your chains too, like the ones from Joystick TV. |
-| **Keyboard keys for chains** | Up next | Run a chain with one key from any program, or with a Stream Deck button. |
-| **Backup and restore** | Up next | All your chains and settings in one file, ready for another PC. |
-| **Shock limit** | Up next | One limit that no PiShock or OpenShock shock ever goes over. |
-| **Rust app release** | Planned | On sale in both editions, with a Free tier to try first. The Python app stays free. |
-| **More devices** | Planned | We're looking at toys with sensors, like Mission 2, and small Bluetooth printers. |
-| **Easter eggs** | Planned | For anyone who tries to break the app on purpose. They change what it says, never what it does. |
+| **Rust app release** | Planned | On sale in both editions, with a Free tier and a 7-day trial of everything. The Python app stays free. |
+| **More devices** | Planned | We're looking at Mission 2's touch sensor and small Bluetooth printers. |
 
 ## Always working on
 
