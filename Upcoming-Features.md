@@ -35,6 +35,7 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 | **Keyboard keys for chains** | Needs testing | Run a chain with one key from any program, or with a Stream Deck button. |
 | **Backup and restore** | Needs testing | All your chains and settings in one file, ready for another PC. |
 | **Shock limit** | Needs testing | One limit that no PiShock or OpenShock shock ever goes over. |
+| **Boops, leashes and speed** | Needs testing | Any contact or PhysBone of your avatar drives your devices, and so does how fast something moves. |
 | **Toy sensors** | Needs testing | Squeeze, press or move a toy to start a chain or move something on your avatar. |
 | **Easter eggs** | Needs testing | For anyone who tries to break the app on purpose. They change what it says, never what it does. |
 | **Hidden names** | Needs testing | Keeps rude names and trolls off your overlays, and out of your chains if you like. |
@@ -65,6 +66,7 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 The latest updates to the free Python app.
 
+- **v7.6.8** - Touches always let go, and boops, headpats and other contacts drive your devices the way they should.
 - **v7.6.7** - The app only follows the VRChat on your own PC, and everything inside it is up to date.
 - **v7.6.6** - PiShock keeps working while its website is down, and old avatar controls clean themselves up.
 - **v7.6.5** - TikTok gift chains run the way they should, combos and big gifts included.
