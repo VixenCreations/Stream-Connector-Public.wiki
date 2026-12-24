@@ -1,6 +1,6 @@
 # Roadmap
 
-What's in testing now, what comes next, and what just shipped. There are no dates yet. Each part is ready when testing says so.
+What's in testing now, what comes next, and what just shipped. The Rust app's first release, 1.0.0, is planned for January 2, 2027. It isn't out yet. Each part is ready when testing says so.
 
 > **The Python app is free and fully unlocked.** The paid Rust app is not yet available for purchase.
 > Its store listings and pricing are being finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
@@ -52,7 +52,14 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 | What | Status | In short |
 |---|---|---|
-| **Rust app release** | Planned | On sale in both editions, with a Free tier and a 7-day trial of everything. The Python app stays free. |
+| **Connections off until you pick them** | Up next | On a new install, everything that connects to something starts off, in this app and in the Python app. |
+| **VRChat account** | Up next | Sign in on VRChat's own page to show your world in the chatbox and on stream, and to boop your friends. |
+| **VRChat extras in chains** | Up next | Dolly shots, eye moves, reaction faces, poses, media keys and world invites when a chain runs, and viewers can ask for a camera shot. |
+| **Hand gestures** | Up next | Hold a hand gesture to start a chain, or to stop everything hands-free in VR. |
+| **VR body tracking and sleep mode** | Up next | Poses with virtual trackers, couple poses too, and a sleep mode that notices when you doze off. |
+| **Heart rate** | Up next | Your heart rate from a Bluetooth band or Pulsoid, in the chatbox and on your avatar, with a stop line for your devices. |
+| **Command Log Center** | Up next | Every log in one place, each with its own debug switch. |
+| **Rust app release** | Planned | Version 1.0.0, planned for January 2, 2027: on sale in both editions, with a Free tier and a 7-day trial of everything. The Python app stays free. |
 | **More devices** | Planned | We're looking at Mission 2's touch sensor and small Bluetooth printers. |
 
 ## Always working on
@@ -66,6 +73,7 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 The latest updates to the free Python app.
 
+- **v7.7.0** - A new install connects to nothing until you switch it on, and the app only reaches for your toys and TikFinity when a chain uses them.
 - **v7.6.8** - Touches always let go, and boops, headpats and other contacts drive your devices the way they should.
 - **v7.6.7** - The app only follows the VRChat on your own PC, and everything inside it is up to date.
 - **v7.6.6** - PiShock keeps working while its website is down, and old avatar controls clean themselves up.
