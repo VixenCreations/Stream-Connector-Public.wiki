@@ -1,6 +1,6 @@
 # Roadmap
 
-What's in testing now, what comes next, and what just shipped. The Rust app's first release is planned for January 2, 2027. It isn't out yet, and testers have version 1.0.1 now. Each part is ready when testing says so.
+What's in testing now, what comes next, and what just shipped. The Rust app's first release is planned for January 2, 2027. It isn't out yet, and testers have version 1.2.0 now. Each part is ready when testing says so.
 
 > **The Python app is free and fully unlocked.** The paid Rust app is not yet available for purchase.
 > Its store listings and pricing are being finalized and are provisional - see [Pricing](https://github.com/VixenCreations/Stream-Connector-Public/wiki/Pricing).
@@ -42,6 +42,18 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 | **Addresses and ports** | Needs testing | Point the app at another PC or port without opening a file. |
 | **Moving over from the Python app** | Needs testing | The new app finds your chains, devices and settings, and brings them over. |
 | **VRChat in a shared home** | Needs testing | The app sticks to the VRChat on your own PC when someone else at home plays too. |
+| **Connections off until you pick them** | Needs testing | On a new install, everything that connects to something starts off, in this app and in the Python app. |
+| **VRChat account** | Needs testing | Sign in with your VRChat login and two-factor code to show your world in the chatbox and on stream, and to boop your friends. |
+| **VRChat extras in chains** | Needs testing | Dolly shots, eye moves, reaction faces, poses, media keys and world invites when a chain runs, and viewers can ask for a camera shot. |
+| **Hand gestures** | Needs testing | Hold a hand gesture to start a chain, or to stop everything hands-free in VR. |
+| **VR body tracking and sleep mode** | Needs testing | Poses with virtual trackers, couple poses too, and a sleep mode that notices when you doze off. |
+| **Heart rate** | Needs testing | Your heart rate from a Bluetooth band or Pulsoid, in the chatbox and on your avatar, with a stop line for your devices. |
+| **Command Log Center** | Needs testing | Every log in one place, a log for each part of the app, each with its own debug switch. |
+| **VRChat pages** | Needs testing | Search every world by name and tag, including how its author says AI was used, and see who's in your world, your friends, your groups, your stuff and your blocks. |
+| **VRChat log** | Needs testing | See everyone in your instance, and start chains when people join or leave, drop a sticker or take a photo. |
+| **Right-click menus** | Needs testing | Right-click anything to copy, paste, or use its buttons. |
+| **A tidier menu** | Needs testing | Devices, App Connections, Streamer Connections and Networking in place of Configuration, and Overlays, Joystick Tools and Extras in place of Stream Toys. |
+| **Chatbox formatting** | Needs testing | The app lays out your chatbox messages for you, so VRChat never cuts them off. |
 
 - **Live testing:** testers use it on real streams and devices.
 - **Needs testing:** in the test app, waiting for its first real try.
@@ -52,13 +64,7 @@ All of this is in the new Rust app, which testers are trying now. The [Rust Rewr
 
 | What | Status | In short |
 |---|---|---|
-| **Connections off until you pick them** | Up next | On a new install, everything that connects to something starts off, in this app and in the Python app. |
-| **VRChat account** | Up next | Sign in on VRChat's own page to show your world in the chatbox and on stream, and to boop your friends. |
-| **VRChat extras in chains** | Up next | Dolly shots, eye moves, reaction faces, poses, media keys and world invites when a chain runs, and viewers can ask for a camera shot. |
-| **Hand gestures** | Up next | Hold a hand gesture to start a chain, or to stop everything hands-free in VR. |
-| **VR body tracking and sleep mode** | Up next | Poses with virtual trackers, couple poses too, and a sleep mode that notices when you doze off. |
-| **Heart rate** | Up next | Your heart rate from a Bluetooth band or Pulsoid, in the chatbox and on your avatar, with a stop line for your devices. |
-| **Command Log Center** | Up next | Every log in one place, each with its own debug switch. |
+| **Friends, worlds, instances and uploads** | Up next | Your whole friends list, My Stuff sorted by your own VRChat favorite groups, likes and dislikes for worlds, VRChat's own world lists, instance search, and uploads of prints, stickers, emoji and pictures. |
 | **Rust app release** | Planned | The first release, planned for January 2, 2027: on sale in both editions, with a Free tier and a 7-day trial of everything. The Python app stays free. |
 | **More devices** | Planned | We're looking at Mission 2's touch sensor and small Bluetooth printers. |
 
